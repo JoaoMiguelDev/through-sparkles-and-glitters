@@ -1,0 +1,137 @@
+[gd_scene load_steps=18 format=3 uid="uid://jyxue52ahlbl"]
+
+[ext_resource type="Script" uid="uid://cnpgm5qa1ml8e" path="res://Scripts/Character/Salesia.cs" id="1_24bfs"]
+[ext_resource type="PackedScene" uid="uid://cvivtbea1ow3t" path="res://Scenes/Character/magic_projectile.tscn" id="2_hymtq"]
+[ext_resource type="Texture2D" uid="uid://bc3js8iqki21u" path="res://Assets/Sprites/Character/SalesiaIdle.png" id="2_ygxn6"]
+[ext_resource type="Texture2D" uid="uid://dduhbshqgqdbe" path="res://Assets/Sprites/Character/SalesiaShoot.png" id="3_hymtq"]
+[ext_resource type="Shader" uid="uid://54m5brfjrrd5" path="res://Assets/Shaders/HitFlash.gdshader" id="3_p30pr"]
+[ext_resource type="PackedScene" uid="uid://cf8vg6rpj1ucf" path="res://Scenes/Character/force_bubble.tscn" id="6_p30pr"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fd7yj"]
+shader = ExtResource("3_p30pr")
+shader_parameter/HitFlashColor = Color(0.80784315, 0.8980392, 1, 1)
+shader_parameter/HitFlashOn = false
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p30pr"]
+atlas = ExtResource("2_ygxn6")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fd7yj"]
+atlas = ExtResource("2_ygxn6")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yxfmo"]
+atlas = ExtResource("2_ygxn6")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2rxn6"]
+atlas = ExtResource("2_ygxn6")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ygt6m"]
+atlas = ExtResource("3_hymtq")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_efjde"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p30pr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fd7yj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yxfmo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2rxn6")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ygt6m")
+}],
+"loop": true,
+"name": &"shoot",
+"speed": 6.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yxfmo"]
+radius = 5.0
+
+[sub_resource type="Animation" id="Animation_ygt6m"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:material:shader_parameter/HitFlashOn")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_2rxn6"]
+resource_name = "hit"
+length = 0.2
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:material:shader_parameter/HitFlashOn")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_sejdc"]
+_data = {
+&"RESET": SubResource("Animation_ygt6m"),
+&"hit": SubResource("Animation_2rxn6")
+}
+
+[node name="Salesia" type="CharacterBody2D" node_paths=PackedStringArray("Animation", "ProjectileSpawn", "ShootTimer", "HitFlashAnim", "forceBubble") groups=["player"]]
+collision_mask = 56
+script = ExtResource("1_24bfs")
+MagicProjectileScene = ExtResource("2_hymtq")
+Animation = NodePath("AnimatedSprite2D")
+ProjectileSpawn = NodePath("ProjectileSpawn")
+ShootTimer = NodePath("ShootTimer")
+HitFlashAnim = NodePath("HitFlashAnim")
+forceBubble = NodePath("ForceBubble")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+material = SubResource("ShaderMaterial_fd7yj")
+sprite_frames = SubResource("SpriteFrames_efjde")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_yxfmo")
+
+[node name="ProjectileSpawn" type="Marker2D" parent="."]
+position = Vector2(14, 3)
+
+[node name="ShootTimer" type="Timer" parent="."]
+wait_time = 0.2
+one_shot = true
+
+[node name="HitFlashAnim" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_sejdc")
+}
+
+[node name="ForceBubble" parent="." instance=ExtResource("6_p30pr")]
+
+[connection signal="timeout" from="ShootTimer" to="." method="_on_shoot_timer_timeout"]

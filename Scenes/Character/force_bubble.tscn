@@ -1,0 +1,72 @@
+[gd_scene load_steps=10 format=3 uid="uid://cf8vg6rpj1ucf"]
+
+[ext_resource type="Script" uid="uid://dajcxbht8v0k" path="res://Scripts/Character/ForceBubble.cs" id="1_6xl8q"]
+[ext_resource type="Texture2D" uid="uid://cadd2op6jg3ed" path="res://Assets/Sprites/Character/ForceBubble.png" id="2_amsru"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_geih8"]
+atlas = ExtResource("2_amsru")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u24co"]
+atlas = ExtResource("2_amsru")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wkd3l"]
+atlas = ExtResource("2_amsru")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2dbd4"]
+atlas = ExtResource("2_amsru")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ld4yj"]
+atlas = ExtResource("2_amsru")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xd6qm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_geih8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u24co")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wkd3l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2dbd4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ld4yj")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_nyu52"]
+radius = 14.0
+
+[node name="ForceBubble" type="Area2D" node_paths=PackedStringArray("ActiveTimer", "Collision")]
+collision_layer = 4
+collision_mask = 24
+script = ExtResource("1_6xl8q")
+ActiveTimer = NodePath("ActiveTimer")
+Collision = NodePath("CollisionShape2D")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_xd6qm")
+autoplay = "default"
+frame_progress = 0.11695372
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_nyu52")
+
+[node name="ActiveTimer" type="Timer" parent="."]
+wait_time = 3.0
+one_shot = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="ActiveTimer" to="." method="_on_active_timer_timeout"]

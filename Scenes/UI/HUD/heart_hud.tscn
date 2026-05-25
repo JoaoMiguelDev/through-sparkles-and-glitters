@@ -1,0 +1,67 @@
+[gd_scene load_steps=11 format=3 uid="uid://imts8ygqp0xn"]
+
+[ext_resource type="Texture2D" uid="uid://da3jrcl07yjym" path="res://Assets/Sprites/UI/HeartEmpty.png" id="1_56uf4"]
+[ext_resource type="Texture2D" uid="uid://86n83wjw8lw4" path="res://Assets/Sprites/UI/HeartFull.png" id="2_78nat"]
+[ext_resource type="Script" uid="uid://ba2t2qendcqib" path="res://Scripts/UI/Hud/HeartHud.cs" id="3_ja86e"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f4foj"]
+atlas = ExtResource("1_56uf4")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vtwmm"]
+atlas = ExtResource("2_78nat")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t748n"]
+atlas = ExtResource("2_78nat")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ravtb"]
+atlas = ExtResource("2_78nat")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p23fk"]
+atlas = ExtResource("2_78nat")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_orn8o"]
+atlas = ExtResource("2_78nat")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s5ti5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f4foj")
+}],
+"loop": true,
+"name": &"empty",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vtwmm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t748n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ravtb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p23fk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_orn8o")
+}],
+"loop": true,
+"name": &"full",
+"speed": 6.0
+}]
+
+[node name="HeartHud" type="AnimatedSprite2D"]
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_s5ti5")
+animation = &"full"
+frame_progress = 0.387275
+script = ExtResource("3_ja86e")

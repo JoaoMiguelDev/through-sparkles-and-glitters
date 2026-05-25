@@ -1,0 +1,10 @@
+[gd_scene load_steps=4 format=3 uid="uid://cu6gpmge1ahfd"]
+
+[ext_resource type="Script" uid="uid://b3qoxr2c0tku5" path="res://Scripts/Spawner/SpawnerManager.cs" id="1_gw1iy"]
+[ext_resource type="PackedScene" uid="uid://bs8xvucu36742" path="res://Scenes/Enemies/skarnian.tscn" id="2_hoerm"]
+[ext_resource type="PackedScene" uid="uid://l5r4mf12w2fv" path="res://Scenes/Enemies/asteroid.tscn" id="3_q0rmv"]
+
+[node name="SpawnerManager" type="Node"]
+script = ExtResource("1_gw1iy")
+SkarnianScene = ExtResource("2_hoerm")
+AsteroidScene = ExtResource("3_q0rmv")

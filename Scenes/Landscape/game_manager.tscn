@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3 uid="uid://c8mq5lakpavmp"]
+
+[ext_resource type="Script" uid="uid://bel8tmaiv8ckb" path="res://Scripts/GameManager.cs" id="1_8wtbm"]
+
+[node name="GameManager" type="Node" node_paths=PackedStringArray("CheckEnemiesTimer")]
+script = ExtResource("1_8wtbm")
+CheckEnemiesTimer = NodePath("CheckEnemiesTimer")
+
+[node name="CheckEnemiesTimer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[connection signal="timeout" from="CheckEnemiesTimer" to="." method="OnCheckEnemiesTimerTimeout"]

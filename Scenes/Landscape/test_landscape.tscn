@@ -1,0 +1,76 @@
+[gd_scene load_steps=8 format=3 uid="uid://bqewkp1y731yr"]
+
+[ext_resource type="PackedScene" uid="uid://c8mq5lakpavmp" path="res://Scenes/Landscape/game_manager.tscn" id="1_ap4fs"]
+[ext_resource type="PackedScene" uid="uid://jyxue52ahlbl" path="res://Scenes/Character/salesia.tscn" id="1_scy5k"]
+[ext_resource type="PackedScene" uid="uid://bksmnktrsil14" path="res://Scenes/Landscape/parallax.tscn" id="2_870oj"]
+[ext_resource type="PackedScene" uid="uid://b65e044x2gold" path="res://Scenes/Enemies/Spawner/spawner.tscn" id="3_870oj"]
+[ext_resource type="PackedScene" uid="uid://bojvd2qhyixl4" path="res://Scenes/UI/HUD/hud.tscn" id="3_bqdjh"]
+[ext_resource type="PackedScene" uid="uid://cu6gpmge1ahfd" path="res://Scenes/Enemies/Spawner/spawner_manager.tscn" id="4_iw5f1"]
+
+[sub_resource type="Environment" id="Environment_870oj"]
+background_mode = 3
+glow_enabled = true
+glow_levels/1 = 1.0
+glow_levels/2 = 1.0
+glow_levels/5 = 0.0
+glow_intensity = 1.0
+glow_strength = 0.5
+glow_bloom = 0.2
+glow_blend_mode = 1
+glow_hdr_threshold = 0.75
+adjustment_enabled = true
+adjustment_contrast = 1.2
+adjustment_saturation = 1.6
+
+[node name="TestLandscape" type="Node2D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_870oj")
+
+[node name="GameManager" parent="." node_paths=PackedStringArray("salesia", "hud", "spawnerManager") instance=ExtResource("1_ap4fs")]
+salesia = NodePath("../Salesia")
+hud = NodePath("../CanvasLayer/Hud")
+spawnerManager = NodePath("../SpawnerManager")
+
+[node name="Spawner" parent="." instance=ExtResource("3_870oj")]
+position = Vector2(640, 160)
+
+[node name="SpawnerManager" parent="." node_paths=PackedStringArray("spawner") instance=ExtResource("4_iw5f1")]
+spawner = NodePath("../Spawner")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+collision_layer = 32
+collision_mask = 0
+metadata/_edit_lock_ = true
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D"]
+build_mode = 1
+polygon = PackedVector2Array(160, 240, 480, 240, 480, 80, 160, 80)
+
+[node name="Salesia" parent="." instance=ExtResource("1_scy5k")]
+position = Vector2(183, 155)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(320, 160)
+zoom = Vector2(2, 2)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Hud" parent="CanvasLayer" instance=ExtResource("3_bqdjh")]
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="."]
+layer = -999
+
+[node name="Parallax" parent="CanvasLayer2" instance=ExtResource("2_870oj")]
+position = Vector2(319, 162)
+
+[node name="Background" parent="CanvasLayer2/Parallax" index="0"]
+repeat_size = Vector2(320, 120)
+repeat_times = 4
+
+[node name="Midground" parent="CanvasLayer2/Parallax" index="1"]
+repeat_size = Vector2(320, 120)
+repeat_times = 4
+
+[editable path="SpawnerManager"]
+[editable path="CanvasLayer2/Parallax"]

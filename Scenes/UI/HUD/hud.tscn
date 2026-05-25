@@ -1,0 +1,251 @@
+[gd_scene load_steps=11 format=3 uid="uid://bojvd2qhyixl4"]
+
+[ext_resource type="PackedScene" uid="uid://imts8ygqp0xn" path="res://Scenes/UI/HUD/heart_hud.tscn" id="1_e0a1q"]
+[ext_resource type="Script" uid="uid://ds6t3brj03b3v" path="res://Scripts/UI/Hud/Hud.cs" id="1_l566u"]
+[ext_resource type="PackedScene" uid="uid://bj3hp66kjdrfb" path="res://Scenes/UI/HUD/star_hud.tscn" id="2_l566u"]
+[ext_resource type="FontFile" uid="uid://b4isojvv7pktm" path="res://Assets/Fonts/PixelOperator8.ttf" id="4_lp3hy"]
+
+[sub_resource type="Animation" id="Animation_wopst"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_lp3hy"]
+resource_name = "blink"
+length = 3.5
+step = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(18.892157, 18.892157, 18.892157, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ij32q"]
+_data = {
+&"RESET": SubResource("Animation_wopst"),
+&"blink": SubResource("Animation_lp3hy")
+}
+
+[sub_resource type="Animation" id="Animation_ij32q"]
+resource_name = "Appear"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RichTextLabel:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("RichTextLabel:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_1gwbq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RichTextLabel:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("RichTextLabel:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_uwk01"]
+_data = {
+&"Appear": SubResource("Animation_ij32q"),
+&"RESET": SubResource("Animation_1gwbq")
+}
+
+[node name="Hud" type="Control" node_paths=PackedStringArray("Hearts", "Stars", "Animation", "WaveLabel", "ScoreLabel", "WinLabel", "WinAnimation")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_l566u")
+Hearts = [NodePath("VBoxContainer/HeartContainer/HBoxContainer/Heart1/HeartHud"), NodePath("VBoxContainer/HeartContainer/HBoxContainer/Heart2/HeartHud2"), NodePath("VBoxContainer/HeartContainer/HBoxContainer/Heart3/HeartHud3")]
+Stars = [NodePath("VBoxContainer/StarContainer/HBoxContainer/Star1/StarHud"), NodePath("VBoxContainer/StarContainer/HBoxContainer/Star2/StarHud2"), NodePath("VBoxContainer/StarContainer/HBoxContainer/Star3/StarHud3")]
+Animation = NodePath("WaveContainer/AnimationPlayer")
+WaveLabel = NodePath("WaveContainer/Label")
+ScoreLabel = NodePath("ScoreContainer/ScoreLabel")
+WinLabel = NodePath("MarginContainer/RichTextLabel")
+WinAnimation = NodePath("MarginContainer/AnimationPlayer")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+offset_bottom = 15.0
+theme_override_constants/separation = 25
+
+[node name="HeartContainer" type="MarginContainer" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/HeartContainer"]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="Heart1" type="Control" parent="VBoxContainer/HeartContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="HeartHud" parent="VBoxContainer/HeartContainer/HBoxContainer/Heart1" instance=ExtResource("1_e0a1q")]
+
+[node name="Heart2" type="Control" parent="VBoxContainer/HeartContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="HeartHud2" parent="VBoxContainer/HeartContainer/HBoxContainer/Heart2" instance=ExtResource("1_e0a1q")]
+position = Vector2(-4, 0)
+
+[node name="Heart3" type="Control" parent="VBoxContainer/HeartContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="HeartHud3" parent="VBoxContainer/HeartContainer/HBoxContainer/Heart3" instance=ExtResource("1_e0a1q")]
+position = Vector2(-8, 0)
+
+[node name="StarContainer" type="MarginContainer" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 15
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/StarContainer"]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="Star1" type="Control" parent="VBoxContainer/StarContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="StarHud" parent="VBoxContainer/StarContainer/HBoxContainer/Star1" instance=ExtResource("2_l566u")]
+
+[node name="Star2" type="Control" parent="VBoxContainer/StarContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="StarHud2" parent="VBoxContainer/StarContainer/HBoxContainer/Star2" instance=ExtResource("2_l566u")]
+position = Vector2(-4, 0)
+
+[node name="Star3" type="Control" parent="VBoxContainer/StarContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="StarHud3" parent="VBoxContainer/StarContainer/HBoxContainer/Star3" instance=ExtResource("2_l566u")]
+position = Vector2(-8, 0)
+
+[node name="ScoreContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -40.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="ScoreLabel" type="Label" parent="ScoreContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.80784315, 0.8980392, 1, 1)
+theme_override_fonts/font = ExtResource("4_lp3hy")
+text = "Score: 1900"
+
+[node name="WaveContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="WaveContainer"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.80784315, 0.8980392, 1, 1)
+theme_override_fonts/font = ExtResource("4_lp3hy")
+text = "Wave 5"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="WaveContainer"]
+libraries = {
+&"": SubResource("AnimationLibrary_ij32q")
+}
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -223.75
+offset_top = -22.5
+offset_right = 223.75
+offset_bottom = 22.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer"]
+visible = false
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+theme_override_colors/default_color = Color(0.80784315, 0.8980392, 1, 1)
+theme_override_fonts/normal_font = ExtResource("4_lp3hy")
+bbcode_enabled = true
+text = "[wave]Congrats on beating the game!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="MarginContainer"]
+libraries = {
+&"": SubResource("AnimationLibrary_uwk01")
+}

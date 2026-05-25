@@ -1,0 +1,66 @@
+[gd_scene load_steps=11 format=3 uid="uid://bj3hp66kjdrfb"]
+
+[ext_resource type="Texture2D" uid="uid://bms22u5yhi3vb" path="res://Assets/Sprites/UI/StarEmpty.png" id="1_qnt0m"]
+[ext_resource type="Texture2D" uid="uid://x23pk0xs41la" path="res://Assets/Sprites/UI/StarFull.png" id="2_t47i2"]
+[ext_resource type="Script" uid="uid://dbgco0n2d77wj" path="res://Scripts/UI/Hud/StarHud.cs" id="3_lmeu0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aqt2r"]
+atlas = ExtResource("1_qnt0m")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_67uhv"]
+atlas = ExtResource("2_t47i2")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i5urd"]
+atlas = ExtResource("2_t47i2")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_124p8"]
+atlas = ExtResource("2_t47i2")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vn2gx"]
+atlas = ExtResource("2_t47i2")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xg2jd"]
+atlas = ExtResource("2_t47i2")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_56yqi"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aqt2r")
+}],
+"loop": true,
+"name": &"empty",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_67uhv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i5urd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_124p8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vn2gx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xg2jd")
+}],
+"loop": true,
+"name": &"full",
+"speed": 6.0
+}]
+
+[node name="StarHud" type="AnimatedSprite2D"]
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_56yqi")
+animation = &"full"
+script = ExtResource("3_lmeu0")

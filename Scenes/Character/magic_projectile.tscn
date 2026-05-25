@@ -1,0 +1,64 @@
+[gd_scene load_steps=10 format=3 uid="uid://cvivtbea1ow3t"]
+
+[ext_resource type="Script" uid="uid://ceqf7760owcvb" path="res://Scripts/Character/MagicProjectile.cs" id="1_5va86"]
+[ext_resource type="PackedScene" uid="uid://r534ihhtm8om" path="res://Scenes/Particles/projectile_explosion.tscn" id="2_cgwhc"]
+[ext_resource type="Texture2D" uid="uid://kovu5u5xuboo" path="res://Assets/Sprites/Character/MagicProjectile2.png" id="3_v7huk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cgwhc"]
+atlas = ExtResource("3_v7huk")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o854b"]
+atlas = ExtResource("3_v7huk")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7upru"]
+atlas = ExtResource("3_v7huk")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ablfq"]
+atlas = ExtResource("3_v7huk")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ablfq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cgwhc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o854b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7upru")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ablfq")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ixwmp"]
+radius = 7.0
+
+[node name="MagicProjectile" type="CharacterBody2D" groups=["projectiles"]]
+collision_layer = 2
+collision_mask = 24
+motion_mode = 1
+script = ExtResource("1_5va86")
+Explosion = ExtResource("2_cgwhc")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_ablfq")
+autoplay = "default"
+frame_progress = 0.47752425
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_ixwmp")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+position = Vector2(-30, 0)
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="OnScreenExited"]

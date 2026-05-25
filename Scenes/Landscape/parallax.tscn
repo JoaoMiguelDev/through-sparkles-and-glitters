@@ -1,0 +1,27 @@
+[gd_scene load_steps=6 format=3 uid="uid://bksmnktrsil14"]
+
+[ext_resource type="Script" uid="uid://bni4fhdqva12x" path="res://Scripts/Landscape/Parallax.cs" id="1_bpg6e"]
+[ext_resource type="Texture2D" uid="uid://c5qnxfxfx0lhq" path="res://Assets/Sprites/Landscape/SpaceBack.png" id="2_tspk4"]
+[ext_resource type="Texture2D" uid="uid://gt23vf3xejik" path="res://Assets/Sprites/Landscape/SpaceFront.png" id="3_k82ql"]
+[ext_resource type="Shader" uid="uid://b8omfjammbk05" path="res://Scenes/whitetopurple.gdshader" id="3_tspk4"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_k82ql"]
+shader = ExtResource("3_tspk4")
+
+[node name="Parallax" type="Node2D"]
+script = ExtResource("1_bpg6e")
+
+[node name="Background" type="Parallax2D" parent="."]
+repeat_size = Vector2(320, 0)
+autoscroll = Vector2(25, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Background"]
+texture = ExtResource("2_tspk4")
+
+[node name="Midground" type="Parallax2D" parent="."]
+repeat_size = Vector2(320, 0)
+autoscroll = Vector2(50, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Midground"]
+material = SubResource("ShaderMaterial_k82ql")
+texture = ExtResource("3_k82ql")
